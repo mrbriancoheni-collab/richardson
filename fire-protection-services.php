@@ -157,6 +157,19 @@ get_header();
             </ul>
             <a href="<?php echo esc_url( home_url( '/fire-sprinkler-repair/' ) ); ?>" class="service-card__link">Repair Services <i class="fa-solid fa-arrow-right"></i></a>
           </div>
+
+          <div class="service-card reveal-up" data-delay="300">
+            <div class="service-card__icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div class="service-card__tag">Existing Buildings</div>
+            <h3 class="service-card__title">Retrofit &amp; System Upgrades</h3>
+            <p class="service-card__desc">Fire sprinkler system installation in existing buildings — occupied multifamily, commercial TI modifications, change-of-occupancy upgrades, and system expansions. Phased installation with AHJ impairment management.</p>
+            <ul class="service-card__features">
+              <li><i class="fa-solid fa-check"></i> Occupied-building installs</li>
+              <li><i class="fa-solid fa-check"></i> Change of occupancy</li>
+              <li><i class="fa-solid fa-check"></i> NFPA 13 design-build</li>
+            </ul>
+            <a href="<?php echo esc_url( home_url( '/fire-sprinkler-retrofit/' ) ); ?>" class="service-card__link">Retrofit Services <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </section>

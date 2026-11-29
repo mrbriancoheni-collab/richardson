@@ -314,6 +314,11 @@ get_header();
             <h3 class="service-card__title">Wet Pipe vs. Dry Pipe Sprinkler Systems</h3>
             <a href="<?php echo esc_url( home_url( '/wet-pipe-vs-dry-pipe-sprinklers/' ) ); ?>" class="service-card__link">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
           </div>
+          <div class="service-card service-card--sm">
+            <div class="service-card__icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <h3 class="service-card__title">Fire Sprinkler System Retrofitting &amp; Upgrades</h3>
+            <a href="<?php echo esc_url( home_url( '/fire-sprinkler-retrofit/' ) ); ?>" class="service-card__link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </section>
