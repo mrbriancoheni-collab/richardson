@@ -152,6 +152,12 @@ function rfp_get_page_seo() {
                 $seo['schema_type'] = 'multifamily_sprinkler_system';
                 break;
 
+            case 'fire-sprinkler-retrofit':
+                $seo['title']       = 'Fire Sprinkler System Retrofit & Upgrade Sacramento | Occupied Buildings | Richardson';
+                $seo['description'] = 'Fire sprinkler system retrofitting in Sacramento — occupied multifamily, commercial TI modifications, change-of-occupancy installs, and system expansions. NFPA 13 design-build, phased installation, C-16 licensed.';
+                $seo['schema_type'] = 'fire_sprinkler_retrofit';
+                break;
+
             case 'fire-sprinkler-repair':
                 $seo['title']       = 'Fire Sprinkler Repair Companies Sacramento | C-16 Licensed | Richardson Fire Protection';
                 $seo['description'] = 'Licensed fire sprinkler repair contractor in Sacramento — leaking heads, burst pipes, valve repair, head replacement, and system modifications. Commercial, industrial, and residential. CSLB C-16 #1053506.';
@@ -1667,6 +1673,21 @@ function rfp_schema_markup() {
               'a' => 'Whether a fire pump is required depends on the building\'s water supply pressure and the hydraulic demand of the sprinkler system. For low-rise projects with good municipal supply, a pump is often not required. For mid-rise and high-rise buildings, and for projects with inadequate street pressure, a fire pump is typically required. Richardson performs water supply analysis as part of the design process and will advise on fire pump requirements early in the project.' ],
             [ 'q' => 'What is the NFPA 25 inspection requirement for apartment buildings?',
               'a' => 'NFPA 13R and NFPA 13 systems in multifamily buildings are subject to NFPA 25 inspection, testing, and maintenance requirements — the same annual/quarterly/5-year cycle as commercial buildings. The property owner is responsible for ensuring compliance. Richardson provides NFPA 25 annual inspection services for apartment complexes across Northern California.' ],
+        ],
+
+        'fire_sprinkler_retrofit' => [
+            [ 'q' => 'How much does a fire sprinkler retrofit cost per square foot?',
+              'a' => 'Commercial retrofits in vacant buildings typically run $4–$7 per square foot installed; occupied buildings add 20–40% for phasing and tenant coordination. Multifamily NFPA 13R retrofits run $3–$5 per square foot vacant and $4–$7 occupied. These figures include NFPA 13 design, AHJ permit fees, materials, and labor. Contact Richardson at (916) 849-6441 for a site-specific estimate — retrofit costs vary more than new construction due to ceiling access and existing construction variables.' ],
+            [ 'q' => 'Can fire sprinklers be installed in an occupied building?',
+              'a' => 'Yes. Richardson has extensive experience with occupied-building retrofits for apartment complexes, office buildings, and restaurants. We install one wing, floor, or zone at a time, scheduling water-off impairment windows under four hours per affected area, coordinating advance notice to tenants and the AHJ, and maintaining fire watch procedures per NFPA 25 and local fire code during active impairment periods. Occupied retrofits add cost versus vacant-building work but are routinely completed without displacing residents or closing businesses.' ],
+            [ 'q' => 'What triggers a fire sprinkler retrofit requirement in California?',
+              'a' => 'The most common triggers are: change of occupancy — converting a building to a higher hazard classification requires a compliant sprinkler system before the new Certificate of Occupancy is issued; substantial renovation exceeding 50% of building value in some jurisdictions; local retroactive ordinances in cities like Sacramento that have mandatory retrofit timelines for specific occupancy types; and insurance carrier requirements, which are increasingly common for commercial properties above certain values. Richardson can identify which triggers apply to your project at a no-cost pre-application review.' ],
+            [ 'q' => 'How long does a fire sprinkler retrofit take?',
+              'a' => 'Timeline depends on project size and AHJ permit review speed. A commercial TI with head relocations only can run 3–6 weeks from site visit to inspection. A full-floor occupied-building retrofit typically takes 6–14 weeks including permit. A large multifamily retrofit — 100 units, for example — may take 4–8 months of phased installation after permit. Richardson provides detailed project schedules at the proposal stage so you can coordinate lease timing, lender requirements, and Certificate of Occupancy dates.' ],
+            [ 'q' => 'Do you need a permit for a fire sprinkler retrofit in California?',
+              'a' => 'Yes — all fire sprinkler work in California requires a building and fire permit from the local AHJ. For retrofits, the permit process includes plan check review of the NFPA 13 or 13R hydraulic design, a rough-in inspection during installation, and a final inspection before the system is placed in service. Richardson manages the entire permit process: preparing and submitting stamped drawings and hydraulic calculations, responding to correction comments, scheduling inspections, and obtaining the final signed inspection record.' ],
+            [ 'q' => 'What is the difference between a fire sprinkler retrofit and a new installation?',
+              'a' => 'The technical code requirements are the same — both must meet NFPA 13 or 13R — but a retrofit installs the system into a finished building. Retrofit requires cutting finished ceilings and walls, routing pipe through congested spaces, patching and painting after installation, and in occupied buildings, managing active impairment periods. These factors make retrofits 30–60% more expensive per square foot than new construction installation. If you are planning a renovation that will trigger the sprinkler requirement, completing the retrofit before finishing other work reduces overall project cost.' ],
         ],
 
         'repair_service' => [

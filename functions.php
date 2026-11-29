@@ -66,6 +66,7 @@ add_filter( 'template_include', function( $template ) {
         'fire-protection-services'              => 'fire-protection-services.php',
         'industrial-sprinkler-system'           => 'industrial-sprinkler-system.php',
         'warehouse-fire-sprinkler-system'       => 'warehouse-fire-sprinkler-system.php',
+        'fire-sprinkler-retrofit'               => 'fire-sprinkler-retrofit.php',
         'fire-sprinkler-installation'           => 'fire-sprinkler-installation.php',
         'fire-sprinkler-system-design'          => 'fire-sprinkler-design.php',
         'tenant-improvement-fire-sprinklers'    => 'ti-fire-sprinklers.php',
