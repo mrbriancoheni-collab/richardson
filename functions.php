@@ -13,7 +13,64 @@ require get_template_directory() . '/inc/seo.php';
 // ─── Sitemap ─────────────────────────────────────────────────────────────────
 require get_template_directory() . '/inc/sitemap.php';
 
-// ─── Auto-route pages to custom templates by slug ────────────────────────────
+// ─── Slug → template map (single source of truth) ────────────────────────────
+function rfp_get_slug_map() {
+    return [
+        'services'                               => 'page-services.php',
+        'commercial'                             => 'page-commercial.php',
+        'industrial'                             => 'page-industrial.php',
+        'residential'                            => 'page-residential.php',
+        'fire-pump'                              => 'page-fire-pump.php',
+        'emergency-repair'                       => 'page-emergency-repair.php',
+        'inspection-testing'                     => 'page-inspection-testing.php',
+        'nfpa-13-fire-sprinkler-guide'           => 'nfpa13-guide.php',
+        'how-fire-sprinklers-work'               => 'how-fire-sprinklers-work.php',
+        'fire-pump-installation-guide'           => 'fire-pump-guide.php',
+        'fire-sprinkler-installation-timeline'   => 'fire-sprinkler-installation-timeline.php',
+        'nfpa-25-inspection-guide'               => 'nfpa25.php',
+        'nfpa-13r-vs-13-apartment-sprinklers'    => '13r-vs-13.php',
+        'high-piled-storage-fire-code'           => 'high-piled.php',
+        'ca-fire-code-2025'                      => 'ca-fire-code-2025.php',
+        'wui-sprinklers'                         => 'wui-sprinklers.php',
+        'permit-guide-sacramento'                => 'permit-guide-sacramento.php',
+        'esfr-vs-in-rack'                        => 'esfr-vs-in-rack.php',
+        'commercial-sprinkler-system'            => 'commercial-sprinkler-system.php',
+        'multifamily-fire-sprinkler-system'      => 'multifamily-fire-sprinkler-system.php',
+        'fire-sprinkler-repair'                  => 'fire-sprinkler-repair.php',
+        'fire-protection-services'               => 'fire-protection-services.php',
+        'industrial-sprinkler-system'            => 'industrial-sprinkler-system.php',
+        'warehouse-fire-sprinkler-system'        => 'warehouse-fire-sprinkler-system.php',
+        'fire-sprinkler-retrofit'                => 'fire-sprinkler-retrofit.php',
+        'fire-sprinkler-installation'            => 'fire-sprinkler-installation.php',
+        'fire-sprinkler-system-design'           => 'fire-sprinkler-design.php',
+        'tenant-improvement-fire-sprinklers'     => 'ti-fire-sprinklers.php',
+        'wet-pipe-vs-dry-pipe-sprinklers'        => 'wet-dry-pipe-guide.php',
+        'restaurant-fire-sprinkler-requirements' => 'restaurant-fire-sprinklers.php',
+        'mixed-use-fire-protection'              => 'mixed-use-fire-protection.php',
+        'nfpa-13d-residential-fire-sprinklers'   => 'nfpa13d-guide.php',
+        'fire-sprinkler-inspection-cost'         => 'inspection-cost-guide.php',
+        'fire-sprinkler-coordination-guide'      => 'construction-coordination-guide.php',
+        'pre-action-fire-sprinkler-systems'      => 'pre-action-sprinklers.php',
+        'fire-sprinkler-backflow-preventer'      => 'backflow-preventer-guide.php',
+        'fire-sprinkler-shop-drawings'           => 'shop-drawings-guide.php',
+        'about'                                  => 'page-about.php',
+        'contact'                                => 'page-contact.php',
+        'ahj-comparison'                         => 'page-ahj-comparison.php',
+        'blog'                                   => 'page-blog-index.php',
+        'resources'                              => 'page-blog-index.php',
+        'fire-protection-resources'              => 'page-blog-index.php',
+        'cost-guide'                             => 'page-cost-guide.php',
+        'fire-sprinkler-cost-guide'              => 'page-cost-guide.php',
+        'licenses'                               => 'page-licenses.php',
+        'about-licenses'                         => 'page-licenses.php',
+        'accessibility'                          => 'page-accessibility.php',
+        'terms-of-service'                       => 'page-terms.php',
+        'locations'                              => 'page-locations.php',
+        'portfolio'                              => 'page-portfolio.php',
+    ];
+}
+
+// ─── Auto-route pages to custom templates by slug (real WP pages) ────────────
 add_filter( 'template_include', function( $template ) {
     if ( ! is_singular( 'page' ) ) return $template;
     $post = get_queried_object();
@@ -22,7 +79,6 @@ add_filter( 'template_include', function( $template ) {
         $parent      = get_post( $post->post_parent );
         $parent_slug = $parent ? $parent->post_name : '';
 
-        // City + Service pages: parent is a city slug, child is a service slug
         $city_slugs    = array_keys( rfp_all_locations() );
         $service_slugs = [
             'commercial', 'industrial', 'residential',
@@ -33,65 +89,13 @@ add_filter( 'template_include', function( $template ) {
             if ( file_exists( $tpl ) ) return $tpl;
         }
 
-        // City pages under the /locations/ hub → page-location.php
         if ( 'locations' === $parent_slug ) {
             $city_tpl = get_template_directory() . '/page-location.php';
             if ( file_exists( $city_tpl ) ) return $city_tpl;
         }
     }
 
-    // Top-level slug → template map (only when page has no city parent)
-    $slug_map = [
-        'services'                          => 'page-services.php',
-        'commercial'                        => 'page-commercial.php',
-        'industrial'                        => 'page-industrial.php',
-        'residential'                       => 'page-residential.php',
-        'fire-pump'                         => 'page-fire-pump.php',
-        'emergency-repair'                  => 'page-emergency-repair.php',
-        'inspection-testing'                => 'page-inspection-testing.php',
-        'nfpa-13-fire-sprinkler-guide'      => 'nfpa13-guide.php',
-        'how-fire-sprinklers-work'          => 'how-fire-sprinklers-work.php',
-        'fire-pump-installation-guide'      => 'fire-pump-guide.php',
-        'fire-sprinkler-installation-timeline'  => 'fire-sprinkler-installation-timeline.php',
-        'nfpa-25-inspection-guide'              => 'nfpa25.php',
-        'nfpa-13r-vs-13-apartment-sprinklers'   => '13r-vs-13.php',
-        'high-piled-storage-fire-code'          => 'high-piled.php',
-        'ca-fire-code-2025'                     => 'ca-fire-code-2025.php',
-        'wui-sprinklers'                        => 'wui-sprinklers.php',
-        'permit-guide-sacramento'               => 'permit-guide-sacramento.php',
-        'esfr-vs-in-rack'                       => 'esfr-vs-in-rack.php',
-        'commercial-sprinkler-system'           => 'commercial-sprinkler-system.php',
-        'multifamily-fire-sprinkler-system'     => 'multifamily-fire-sprinkler-system.php',
-        'fire-sprinkler-repair'                 => 'fire-sprinkler-repair.php',
-        'fire-protection-services'              => 'fire-protection-services.php',
-        'industrial-sprinkler-system'           => 'industrial-sprinkler-system.php',
-        'warehouse-fire-sprinkler-system'       => 'warehouse-fire-sprinkler-system.php',
-        'fire-sprinkler-retrofit'               => 'fire-sprinkler-retrofit.php',
-        'fire-sprinkler-installation'           => 'fire-sprinkler-installation.php',
-        'fire-sprinkler-system-design'          => 'fire-sprinkler-design.php',
-        'tenant-improvement-fire-sprinklers'    => 'ti-fire-sprinklers.php',
-        'wet-pipe-vs-dry-pipe-sprinklers'       => 'wet-dry-pipe-guide.php',
-        'restaurant-fire-sprinkler-requirements' => 'restaurant-fire-sprinklers.php',
-        'mixed-use-fire-protection'             => 'mixed-use-fire-protection.php',
-        'nfpa-13d-residential-fire-sprinklers'  => 'nfpa13d-guide.php',
-        'fire-sprinkler-inspection-cost'        => 'inspection-cost-guide.php',
-        'fire-sprinkler-coordination-guide'     => 'construction-coordination-guide.php',
-        'pre-action-fire-sprinkler-systems'     => 'pre-action-sprinklers.php',
-        'fire-sprinkler-backflow-preventer'     => 'backflow-preventer-guide.php',
-        'fire-sprinkler-shop-drawings'          => 'shop-drawings-guide.php',
-        'about'                                 => 'page-about.php',
-        'contact'                               => 'page-contact.php',
-        'ahj-comparison'                        => 'page-ahj-comparison.php',
-        'blog'                                  => 'page-blog-index.php',
-        'resources'                             => 'page-blog-index.php',
-        'fire-protection-resources'             => 'page-blog-index.php',
-        'cost-guide'                            => 'page-cost-guide.php',
-        'fire-sprinkler-cost-guide'             => 'page-cost-guide.php',
-        'licenses'                              => 'page-licenses.php',
-        'about-licenses'                        => 'page-licenses.php',
-        'locations'                             => 'page-locations.php',
-        'portfolio'                             => 'page-portfolio.php',
-    ];
+    $slug_map = rfp_get_slug_map();
     if ( isset( $slug_map[ $post->post_name ] ) ) {
         $tpl = get_template_directory() . '/' . $slug_map[ $post->post_name ];
         if ( file_exists( $tpl ) ) return $tpl;
@@ -99,6 +103,66 @@ add_filter( 'template_include', function( $template ) {
 
     return $template;
 } );
+
+// ─── Virtual page routing: serve templates for slugs without WP pages ────────
+// Fires on 404, intercepts requests matching known slugs, serves them as 200.
+add_action( 'template_redirect', 'rfp_virtual_page_routing' );
+function rfp_virtual_page_routing() {
+    if ( ! is_404() ) return;
+
+    $uri     = trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+    $parts   = array_values( array_filter( explode( '/', $uri ) ) );
+    if ( empty( $parts ) ) return;
+
+    $tpl_dir     = get_template_directory();
+    $tpl_path    = null;
+    $post_slug   = $parts[ count( $parts ) - 1 ];
+
+    $city_slugs    = array_keys( rfp_all_locations() );
+    $service_slugs = [ 'commercial', 'industrial', 'residential', 'fire-pump-design', 'fire-pump-installation', 'fire-pump-repair', 'fire-pump-testing' ];
+
+    if ( count( $parts ) === 1 ) {
+        // Top-level slug: /pre-action-fire-sprinkler-systems/ etc.
+        $map = rfp_get_slug_map();
+        if ( isset( $map[ $parts[0] ] ) ) {
+            $tpl_path = $tpl_dir . '/' . $map[ $parts[0] ];
+        }
+    } elseif ( count( $parts ) === 2 && 'locations' === $parts[0] && in_array( $parts[1], $city_slugs, true ) ) {
+        // /locations/sacramento/
+        $tpl_path = $tpl_dir . '/page-location.php';
+    } elseif ( count( $parts ) === 3 && 'locations' === $parts[0] && in_array( $parts[1], $city_slugs, true ) && in_array( $parts[2], $service_slugs, true ) ) {
+        // /locations/sacramento/commercial/
+        $tpl_path = $tpl_dir . '/page-city-service.php';
+    } elseif ( count( $parts ) === 2 && in_array( $parts[0], $city_slugs, true ) && in_array( $parts[1], $service_slugs, true ) ) {
+        // /sacramento/commercial/ (direct city+service URL)
+        $tpl_path = $tpl_dir . '/page-city-service.php';
+    }
+
+    if ( ! $tpl_path || ! file_exists( $tpl_path ) ) return;
+
+    // Inject a minimal WP_Post so get_queried_object() / $post->post_name work
+    global $post, $wp_query;
+    $post = new WP_Post( (object) [
+        'ID'           => 0,
+        'post_title'   => '',
+        'post_name'    => $post_slug,
+        'post_status'  => 'publish',
+        'post_type'    => 'page',
+        'post_parent'  => 0,
+        'post_content' => '',
+        'post_excerpt' => '',
+        'filter'       => 'raw',
+    ] );
+    $wp_query->is_404            = false;
+    $wp_query->is_page           = true;
+    $wp_query->queried_object    = $post;
+    $wp_query->queried_object_id = 0;
+
+    status_header( 200 );
+    nocache_headers();
+    include $tpl_path;
+    exit;
+}
 
 // ─── Admin Trigger: Bulk-create city+service pages via browser ───────────────
 // Visit /?rfp_create_pages=1 as a logged-in admin to create all 21 pages.
