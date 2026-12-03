@@ -9,7 +9,14 @@
 get_header();
 
 $post = get_queried_object();
-$slug = $post->post_name;
+$slug = $post ? $post->post_name : '';
+
+// Fallback: derive city slug from URL when served without a real WP page
+if ( ! $slug ) {
+    $uri_parts = array_values( array_filter( explode( '/', trim( $_SERVER['REQUEST_URI'], '/' ) ) ) );
+    $slug      = end( $uri_parts );
+}
+
 $loc  = rfp_location_data( $slug );
 
 if ( ! $loc ) {
