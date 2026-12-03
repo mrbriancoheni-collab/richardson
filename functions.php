@@ -89,6 +89,8 @@ add_filter( 'template_include', function( $template ) {
         'fire-sprinkler-cost-guide'             => 'page-cost-guide.php',
         'licenses'                              => 'page-licenses.php',
         'about-licenses'                        => 'page-licenses.php',
+        'accessibility'                         => 'page-accessibility.php',
+        'terms-of-service'                      => 'page-terms.php',
         'locations'                             => 'page-locations.php',
         'portfolio'                             => 'page-portfolio.php',
     ];
