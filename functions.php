@@ -106,7 +106,7 @@ add_filter( 'template_include', function( $template ) {
 
 // ─── Virtual page routing: serve templates for slugs without WP pages ────────
 // Fires on 404, intercepts requests matching known slugs, serves them as 200.
-add_action( 'template_redirect', 'rfp_virtual_page_routing' );
+add_action( 'template_redirect', 'rfp_virtual_page_routing', 1 );
 function rfp_virtual_page_routing() {
     if ( ! is_404() ) return;
 
