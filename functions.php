@@ -67,6 +67,8 @@ function rfp_get_slug_map() {
         'terms-of-service'                       => 'page-terms.php',
         'locations'                              => 'page-locations.php',
         'portfolio'                              => 'page-portfolio.php',
+        // Alias: old URL that circulates in links/sitemaps
+        'estimate-fire-sprinkler-fire-pump-installation-timeline' => 'fire-sprinkler-installation-timeline.php',
     ];
 }
 
@@ -101,6 +103,12 @@ add_filter( 'template_include', function( $template ) {
         if ( file_exists( $tpl ) ) return $tpl;
     }
 
+    // Top-level city slug page (no parent in WP hierarchy)
+    if ( in_array( $post->post_name, array_keys( rfp_all_locations() ), true ) ) {
+        $tpl = get_template_directory() . '/page-location.php';
+        if ( file_exists( $tpl ) ) return $tpl;
+    }
+
     return $template;
 } );
 
@@ -126,6 +134,9 @@ function rfp_virtual_page_routing() {
         $map = rfp_get_slug_map();
         if ( isset( $map[ $parts[0] ] ) ) {
             $tpl_path = $tpl_dir . '/' . $map[ $parts[0] ];
+        } elseif ( in_array( $parts[0], $city_slugs, true ) ) {
+            // Top-level city slug: /napa/, /san-jose/, /concord/ etc.
+            $tpl_path = $tpl_dir . '/page-location.php';
         }
     } elseif ( count( $parts ) === 2 && 'locations' === $parts[0] && in_array( $parts[1], $city_slugs, true ) ) {
         // /locations/sacramento/
