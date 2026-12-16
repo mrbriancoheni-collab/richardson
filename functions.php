@@ -114,6 +114,22 @@ add_filter( 'template_include', function( $template ) {
 
 // ─── Virtual page routing: serve templates for slugs without WP pages ────────
 // Fires on 404, intercepts requests matching known slugs, serves them as 200.
+// 301 redirects for WP-auto-suffixed duplicate pages (e.g. slug-2)
+add_action( 'template_redirect', function () {
+    if ( ! is_page() ) return;
+    $post = get_queried_object();
+    if ( ! $post ) return;
+    $dupes = [
+        'fire-sprinkler-installation-2'      => '/fire-sprinkler-installation/',
+        'industrial-sprinkler-system-2'      => '/industrial-sprinkler-system/',
+        'warehouse-fire-sprinkler-system-2'  => '/warehouse-fire-sprinkler-system/',
+    ];
+    if ( isset( $dupes[ $post->post_name ] ) ) {
+        wp_redirect( home_url( $dupes[ $post->post_name ] ), 301 );
+        exit;
+    }
+}, 1 );
+
 add_action( 'template_redirect', 'rfp_virtual_page_routing', 1 );
 function rfp_virtual_page_routing() {
     if ( ! is_404() ) return;
@@ -166,6 +182,7 @@ function rfp_virtual_page_routing() {
     ] );
     $wp_query->is_404            = false;
     $wp_query->is_page           = true;
+    $wp_query->is_singular       = true;
     $wp_query->queried_object    = $post;
     $wp_query->queried_object_id = 0;
 
