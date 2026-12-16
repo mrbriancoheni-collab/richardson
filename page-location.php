@@ -13,7 +13,7 @@ $slug = $post ? $post->post_name : '';
 
 // Fallback: derive city slug from URL when served without a real WP page
 if ( ! $slug ) {
-    $uri_parts = array_values( array_filter( explode( '/', trim( $_SERVER['REQUEST_URI'], '/' ) ) ) );
+    $uri_parts = array_values( array_filter( explode( '/', trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' ) ) ) );
     $slug      = end( $uri_parts );
 }
 

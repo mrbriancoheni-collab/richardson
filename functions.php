@@ -67,6 +67,8 @@ function rfp_get_slug_map() {
         'terms-of-service'                       => 'page-terms.php',
         'locations'                              => 'page-locations.php',
         'portfolio'                              => 'page-portfolio.php',
+        // Alias: old URL that circulates in links/sitemaps
+        'estimate-fire-sprinkler-fire-pump-installation-timeline' => 'fire-sprinkler-installation-timeline.php',
     ];
 }
 
@@ -101,11 +103,33 @@ add_filter( 'template_include', function( $template ) {
         if ( file_exists( $tpl ) ) return $tpl;
     }
 
+    // Top-level city slug page (no parent in WP hierarchy)
+    if ( in_array( $post->post_name, array_keys( rfp_all_locations() ), true ) ) {
+        $tpl = get_template_directory() . '/page-location.php';
+        if ( file_exists( $tpl ) ) return $tpl;
+    }
+
     return $template;
 } );
 
 // ─── Virtual page routing: serve templates for slugs without WP pages ────────
 // Fires on 404, intercepts requests matching known slugs, serves them as 200.
+// 301 redirects for WP-auto-suffixed duplicate pages (e.g. slug-2)
+add_action( 'template_redirect', function () {
+    if ( ! is_page() ) return;
+    $post = get_queried_object();
+    if ( ! $post ) return;
+    $dupes = [
+        'fire-sprinkler-installation-2'      => '/fire-sprinkler-installation/',
+        'industrial-sprinkler-system-2'      => '/industrial-sprinkler-system/',
+        'warehouse-fire-sprinkler-system-2'  => '/warehouse-fire-sprinkler-system/',
+    ];
+    if ( isset( $dupes[ $post->post_name ] ) ) {
+        wp_redirect( home_url( $dupes[ $post->post_name ] ), 301 );
+        exit;
+    }
+}, 1 );
+
 add_action( 'template_redirect', 'rfp_virtual_page_routing', 1 );
 function rfp_virtual_page_routing() {
     if ( ! is_404() ) return;
@@ -126,6 +150,9 @@ function rfp_virtual_page_routing() {
         $map = rfp_get_slug_map();
         if ( isset( $map[ $parts[0] ] ) ) {
             $tpl_path = $tpl_dir . '/' . $map[ $parts[0] ];
+        } elseif ( in_array( $parts[0], $city_slugs, true ) ) {
+            // Top-level city slug: /napa/, /san-jose/, /concord/ etc.
+            $tpl_path = $tpl_dir . '/page-location.php';
         }
     } elseif ( count( $parts ) === 2 && 'locations' === $parts[0] && in_array( $parts[1], $city_slugs, true ) ) {
         // /locations/sacramento/
@@ -155,6 +182,7 @@ function rfp_virtual_page_routing() {
     ] );
     $wp_query->is_404            = false;
     $wp_query->is_page           = true;
+    $wp_query->is_singular       = true;
     $wp_query->queried_object    = $post;
     $wp_query->queried_object_id = 0;
 
