@@ -18,7 +18,7 @@ $city_slug    = $parent ? $parent->post_name : '';
 
 // Fallback: derive city + service from URL path when served without a real WP page
 if ( ! $city_slug || ! $service_slug ) {
-    $uri_parts    = array_values( array_filter( explode( '/', trim( $_SERVER['REQUEST_URI'], '/' ) ) ) );
+    $uri_parts    = array_values( array_filter( explode( '/', trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' ) ) ) );
     $n            = count( $uri_parts );
     $service_slug = $service_slug ?: ( $n >= 1 ? $uri_parts[ $n - 1 ] : '' );
     $city_slug    = $city_slug    ?: ( $n >= 2 ? $uri_parts[ $n - 2 ] : '' );
